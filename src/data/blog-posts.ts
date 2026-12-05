@@ -15,6 +15,15 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     {
+        slug: "building-products-when-anyone-can-build",
+        title: "Building Products People Love When Anyone Can Build Them",
+        date: "Dec 2026",
+        readTime: "8 min read",
+        summary: "AI is making software cheap to build, so every good idea will be copied within weeks. The companies that win will be the ones already inside the customer's day, and on their invoice, when the copy arrives. On why distribution keeps SaaS alive, why seats give way to tokens, and why a startup has to be paid for and embedded before the copy lands.",
+        tags: ["Product Management", "SaaS", "AI", "Strategy"],
+        published: true,
+    },
+    {
         slug: "after-the-gym-mirror-to-finish-line",
         title: "After the Gym: How Fitness Moved From the Mirror to the Finish Line",
         date: "Oct 2026",
