@@ -595,6 +595,43 @@ a:hover {
   border-radius: 3px;
 }
 
+/* Screenshot with a caption (DESIGN.md: captions are --text-label, Hanken) */
+.blog-prose figure {
+  margin: 2em 0;
+}
+
+.blog-prose > figure:first-child {
+  margin-top: 0;
+}
+
+.blog-prose figure img {
+  margin: 0;
+  border: 1px solid var(--hairline);
+}
+
+.blog-prose figcaption {
+  font-family: var(--font-hanken), sans-serif;
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--meta);
+  margin-top: var(--s2);
+}
+
+/* Tailwind's reset strips list markers. Source lists stay unmarked. */
+.blog-prose ol {
+  list-style: decimal;
+}
+
+.blog-prose ul.bullets {
+  list-style: disc;
+}
+
+/* Prompts wrap so they read on a phone without sideways scrolling */
+.blog-prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
 /* Data callout: figure wears the signal red */
 .blog-prose .data-callout,
 .data-callout {

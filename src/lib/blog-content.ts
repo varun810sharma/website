@@ -618,6 +618,259 @@ const blogContent: Record<string, string> = {
 <li>Adobe's proposed Figma acquisition and Adobe XD: Figma; Bloomberg; The Register</li>
 </ul>
 `,
+  "ironman-marathon-coach-claude": `<figure>
+<img src="/img/claude-coach-dashboard.webp" width="1472" height="753" alt="The training page titled Varun's Training Plan, showing 12 days to Bahrain 70.3 on 11 December 2026 and 49 days to the marathon on 17 January 2027" />
+<figcaption>My training page, with the countdown set to 12 days before Bahrain.</figcaption>
+</figure>
+
+<p>On 11 December I finished Ironman 70.3 Bahrain in 6:58:35. It was my first. A 70.3 is half an Ironman: a 1.9 km swim, a 90 km ride and a half marathon, back to back.</p>
+
+<p>The night before the race, my coach had me finishing between 6:40 and 6:55. I came in less than four minutes outside that range, after almost seven hours of racing.</p>
+
+<p>I had wanted to go under six hours, and I’m happy all the same. I started the season aiming for Baku in September, got injured and pulled out in August, and for a while Bahrain didn’t look like it would happen either.</p>
+
+<p>From September my coach was a Claude project, a single workspace that held my data, my plan and every decision we made. I build digital products for a living, but you don’t need to code to follow this.</p>
+
+<p>Plenty of athletes have asked an AI for a training plan, and getting one takes a few minutes. Knowing when to believe it takes longer. By the middle of November we had corrected fifteen of Claude’s mistakes, and I was the one who caught eight of them. It worked as a coach because the setup let me catch them, and you can build the same one. If you only want the prompts, skip to <a href="#build-your-own-coach">Build your own coach in three steps</a>.</p>
+
+<h2>I wanted one coach for every decision</h2>
+
+<p>Most training apps answer one question: what’s today’s session? I wanted something that could also tell me which race to enter, which trip to skip, what to eat two days out and what to set the thermostat to at night.</p>
+
+<p>So every decision that touched the race went through the project.</p>
+
+<p>I moved my race from Muscat to Bahrain because the Bahrain course has 300 m of climbing against Muscat’s 783 m, and it fell right after my best block of training. I dropped a trip to Delhi to keep four free training days before the race. I tracked carbs, and two days before the start my target was 759 g, most of it in liquid. I used the thermostat and my supplements to work on recovery, and WHOOP showed me each morning how I’d slept.</p>
+
+<h2>What it got wrong, and three habits that helped</h2>
+
+<p>Claude got things wrong, and it sounded just as sure when it did.</p>
+
+<p>In September it told me my running had improved 7.6% in eight days. One run was outdoors at the beach. The other was inside a mall. It had measured the air conditioning. When we compared two indoor runs instead, the gain held up at 7.7% over 13 days.</p>
+
+<p>In November it wanted me to hold back on the bike, and said that riding harder would cost me eleven minutes on the run. I wrote back: “Go deeper to analyze this. Think you are wrong.” It looked again and found no data behind the eleven minutes. We raised the target.</p>
+
+<p>By the middle of November I had forced eight corrections like these. Claude had caught seven more on its own. One of those was its own advice to move up a pace group at my Thursday run club. It went back over my last run there, saw my heart rate at 175, and told me to run to heart rate instead.</p>
+
+<p>The other problem is drift. Anyone who uses AI for a long project will meet it. The chat gets long, older details drop out, and the answers move away from what you agreed. Mine lost track of which shoes I’d worn.</p>
+
+<p>Three habits cut the errors down. Every decision went into a written log with a date and a reason. Every number had to come from a file, never from the chat. And when Claude didn’t know something, it had to say so.</p>
+
+<p>You know your own body and your own week. If a number looks wrong to you, ask where it came from.</p>
+
+<h2>What my friends knew that Claude didn’t</h2>
+
+<p>I see a coach as useful mainly for accountability. Someone notices when you skip the swim.</p>
+
+<p>I’m self driven, and what I needed help with was making sense of the data. If accountability is your gap, get a human coach and use this alongside them.</p>
+
+<p>I also had friends who knew things no model did. Vivek raced Baku in September, and his fueling protocol became the base of my race week. Claude scaled it to my weight and my sessions, then I sent the full plan back to Vivek to pull apart. He lent me a wetsuit too. Ayush ran with me, and he’s still the person I take my marathon questions to.</p>
+
+<h2>What I plugged in: WHOOP, a Garmin and my website</h2>
+
+<p><strong>WHOOP</strong> came first. I’ve worn it for a long time, so it has a strong read on my vitals: sleep, resting heart rate, recovery and strain. It told Claude what state I was in.</p>
+
+<p><strong>The Garmin Forerunner 965</strong> told Claude what I had done. I recommend it for triathlon. It has a triathlon mode, and I’ve come to trust it over WHOOP for training sessions.</p>
+
+<p><strong>My website</strong> held the plan. Claude built a private page on it with the week ahead, every session logged, the trends and the race forecast. When a session changed, the plan changed with it.</p>
+
+<figure>
+<img src="/img/claude-coach-week.webp" width="1472" height="821" loading="lazy" alt="Four days of the training plan, 19 to 22 November: a threshold run, an open water swim, a race rehearsal of a 70 km ride and 6 km run, and a travel day to London" />
+<figcaption>Four days from my plan in November. Every day had a purpose, and finished sessions carried their result.</figcaption>
+</figure>
+
+<p>Before this I opened four apps every morning to decide whether to train, back off or push, and now I open one page.</p>
+
+<h2>It read 419 activities before planning a session</h2>
+
+<p>Before it planned a single session, Claude read my history. That was 419 activities in the first pass in September. By 5 December the year stood at about 230 hours: 104 on the bike, 101 running and 26 in the water.</p>
+
+<p>All that reading gave me a starting point I could trust. It also gave me the most useful sentence of the year. I could hold race effort on the bike for 45 minutes, but not for two hours.</p>
+
+<p>I’d assumed I needed to ride harder. What I needed was to hold the same effort for longer, so we built the next block around that.</p>
+
+<h2>Teaching it to compare like with like</h2>
+
+<p>A slow run on a humid morning can be a better run than a fast one in cool air. So we built a model that looked at pace against heart rate, then accounted for humidity, wind, shoes, fueling, and whether I was indoors, outdoors or coming off the bike.</p>
+
+<figure>
+<img src="/img/claude-coach-note.webp" width="1280" height="337" loading="lazy" alt="A note from the training page comparing a run off the bike on 21 November with a fresh threshold run two days earlier, then separating out wind and sun" />
+<figcaption>Claude’s note on my 21 November brick, which is a run straight off the bike. EF is meters covered per heartbeat, so higher is better.</figcaption>
+</figure>
+
+<p>My first run in new race shoes looked 5.9% better than the same session three weeks earlier. The air was also drier that day, and once Claude accounted for that the gain fell to about 0.8%. Measured against another hard run from November it came out 2.1% worse, so there was no gain I could measure, in shoes I’d been ready to credit.</p>
+
+<p>It also showed me what had improved. In October my bike faded 11.9% across a ride of four loops. On 3 December it faded 3.9% across five, at a slightly higher heart rate. Cooler weather helped, but the work on holding effort had paid off.</p>
+
+<h2>What it got right</h2>
+
+<p>The forecast moved with the evidence. On the training I’d done by 5 December, Claude had me at 6:22. The night before the race we added the wind due in the morning and it became 6:40 to 6:55. I finished in 6:58:35. The bike was about six minutes quicker than the middle of that forecast. I lost the time on the run, on the swim, where the water was too cold for me, and most of all in the changeovers, which took almost 15 minutes against the eight I’d allowed.</p>
+
+<figure>
+<img src="/img/claude-coach-forecast.webp" width="1160" height="978" loading="lazy" alt="Projected finish of 6:40 to 6:55, middle 6:47:26: swim 50:21, T1 4:00, bike 3:40:02, T2 4:00, run 2:09:04" />
+<figcaption>The forecast from the night before, on my projections page. T1 and T2 are the changeovers between legs.</figcaption>
+</figure>
+
+<p>It also tested my gear before I relied on it. My dashboard put aero bars at about six minutes, and the forecast counted them because I was racing with them on. Three rides on them showed no gain, so I kept them for position, and that time in the forecast was never proven. The wetsuit got the same test. I swam 600 m in it and 300 m without, in one session. I came out at 2:10.6 per 100 in the suit and 2:09.5 without. One uneven test can’t settle it, but it gave me no reason to count on the suit, so I slowed my swim forecast.</p>
+
+<p>A week out, Claude read the official athlete guide and fixed three mistakes in my race week plan that a first timer could easily miss. There was a single transition area, the start was 06:30, and the bike had to be racked on Thursday.</p>
+
+<p>By race day all my food had been tested, and every gel, bottle and capsule had been through a session first. The run bottle was the last item, and I tested it running off the bike on 5 December.</p>
+
+<p>I can’t prove that Claude made me faster. I have one race, and no version of me who trained without it. Its final range missed my finish by less than four minutes, and it was wrong often enough along the way that I wouldn’t hand it to someone who won’t question it. A good human coach does that questioning for you, which is a fair reason to pay for one.</p>
+
+<h2>Why I missed six hours</h2>
+
+<p>My sub six plan needed the ride done in three hours, at 30 kph. I rode 3:34:00, and no other leg cost me as much against that plan. But by 5 December the forecast already had six hours out of reach, because it was reading the training I had done. The wind due on race morning then added about 25 minutes.</p>
+
+<p>I hadn’t spent enough time on the bike, I hadn’t done enough sessions to build speed, and I hadn’t practiced enough in the wind, which is what I ride worst in. I rode the full race distance once in the whole build. When the wind rose I cut rides short, five loops instead of six on 3 December and 56 km instead of 70 on 5 December. Two rides that close to the race didn’t cost me six hours, but they show the habit, and each call made sense on the morning I made it.</p>
+
+<p>The bike is my weakest leg, and it’s what stands between me and a sub six. So I’ll keep riding, and next time I’ll stay out when the wind picks up.</p>
+
+<h2>Five rules that apply beyond triathlon</h2>
+
+<p>Strip out the triathlon and this is how I’d use AI on any long project.</p>
+
+<ol>
+<li>Measure where you are before you plan anything.</li>
+<li>Compare like with like. Two numbers that differ in more than one way tell you nothing until you separate them.</li>
+<li>Forecast in ranges, and move the range when the evidence moves.</li>
+<li>Write every decision down with its date and its reason, because long chats lose detail.</li>
+<li>Stay the editor, and let Claude do the arithmetic.</li>
+</ol>
+
+<h2 id="build-your-own-coach">Build your own coach in three steps</h2>
+
+<p>You need a Claude project, your data and a clear brief. A page on your own website is a good extra, and you can add it later.</p>
+
+<h3>1. Connect your data</h3>
+
+<p>Claude reads other apps through connectors, also called MCP servers. Think of one as a plug between Claude and your watch.</p>
+
+<ul class="bullets">
+<li><strong>Strava</strong> is the easiest. In Claude, open Customize, then Connectors, search for Strava and sign in. <a href="https://support.strava.com/en-us/articles/15401531-strava-mcp-connector">You need a paid Strava subscription, and Claude can read your data but can’t change it</a>.</li>
+<li><strong>Garmin</strong> lets you create a personal key in your Garmin Connect settings. <a href="https://developer.garmin.com/gc-developer-program/personal/personal-faq/">Pick the one year option and copy it, because Garmin shows it once</a>. You then add it to a Garmin connector built by the community. Treat the key like a password.</li>
+<li><strong>WHOOP</strong> <a href="https://cotlet.dev/api-mcp-status/whoop">has no official connector</a>. You can use one built by a third party, or export your data from the app and upload it.</li>
+<li><strong>Apple Watch</strong> data sits in Apple Health on your iPhone. Claude’s own link to it is <a href="https://wellnessproject.ai/integrations/apple-health-mcp">a US beta on paid plans</a>. Elsewhere, you need an iPhone app that passes the data on.</li>
+</ul>
+
+<p>Check who built a third party connector before you give it your health data. If this step puts you off, skip it. Export your history as a file and upload it, or send screenshots after each session. I did both along the way.</p>
+
+<h3>2. Give it the brief</h3>
+
+<p>Create a project, paste this in, and fill in the brackets. The more you tell it, the better the first plan.</p>
+
+<pre><code>You are my endurance coach. You will help me with every decision that
+affects my race: training, recovery, sleep, food, kit, travel and race day.
+
+MY RACE
+Race and date: [name, location, date]
+Distances: [swim, bike, run, or the race distance]
+Course and likely weather: [climbing, heat, wind, water temperature]
+Goal: [finish time, or to finish strong]
+Why this race matters to me: [one or two lines]
+Other races before or after it: [names, dates, how seriously I take them]
+
+MY BASELINE
+Training over the last 8 weeks: [hours a week, sessions per sport]
+Recent results: [race or test, time, date]
+Longest swim, ride and run, with dates: [...]
+Heart rate, if known: [resting, highest seen]
+Strongest and weakest discipline: [...]
+
+MY EXPERIENCE
+Years training and races finished: [...]
+Injuries, past and current: [what, when, how it feels now]
+What has worked for me: [...]
+What has failed for me: [...]
+
+MY LIFE
+Hours I can train in a normal week: [...]
+Fixed commitments: [work, family, club sessions, gym]
+Travel between now and the race: [dates, places, what I can train there]
+Where I train: [pool, open water, roads, indoor options]
+Diet, allergies and supplements: [...]
+Sleep: [usual hours, room temperature, what disturbs it]
+Kit: [watch, bike, every pair of running shoes]
+
+MY DATA
+Connected sources: [Garmin, WHOOP, Strava, Apple Health, or files]
+Use the watch for sessions. Use the recovery tracker for sleep and recovery.
+If two sources disagree, tell me and ask which one to trust.
+
+STEP 1: BASELINE. DO NOT WRITE A PLAN YET.
+Read all of my history first. Then tell me:
+1. What my current fitness is in each sport, with the numbers behind it.
+2. The one weakness costing me the most time in this race.
+3. What finish time my data supports today: likely, fast end, slow end.
+4. The gap between that and my goal, split by sport.
+5. What is missing from my data.
+Ask me up to ten questions. Wait for my answers.
+
+STEP 2: PLAN
+Build the plan backwards from race day, around my travel and commitments.
+For each week give me the purpose, the sessions, and the target effort.
+For each session tell me why it is there.
+Include easy weeks, a taper, practice in race conditions (wind, cold,
+heat, open water), and at least one full rehearsal with race food.
+
+STEP 3: EVERY DAY
+After each session, compare it with similar past sessions only.
+Account for temperature, humidity, wind, shoes, food, sleep and fatigue.
+Tell me what I did, what it means, and whether tomorrow should change.
+If recovery is low, say so and offer an easier option.
+
+STEP 4: EVERY WEEK
+Review planned against done. Tell me what improved and what did not.
+Update the plan and the race forecast: likely, fast end, slow end.
+Tell me what moved the forecast.
+
+RULES
+1. Never guess a number. Say where it came from, or say you don't know.
+2. Never compare two sessions that differ in more than one big way
+   without telling me.
+3. Tell me when you are unsure. Tell me when I am wrong.
+4. If I question you, go back to the data before you answer.
+5. Keep a decision log: date, what changed, why, and who decided.
+6. Keep a training record file. Read both files before every answer.
+   Do not rely on what was said earlier in the chat.
+7. Do not plan around pain, illness or chest symptoms. Tell me to stop
+   and see a doctor.
+
+Start with Step 1.</code></pre>
+
+<p>If that feels like a lot, start shorter and let Claude ask for the rest:</p>
+
+<pre><code>You are my coach for [race] on [date]. My goal is [time].
+Read my training history first and tell me where I stand, with numbers.
+Ask me what you need to know about my life, injuries and kit.
+Do not write a plan until you have a baseline and I have answered.
+Never guess a number. Tell me when you are unsure.</code></pre>
+
+<h3>3. Put it on a page</h3>
+
+<p>This part is optional. I like seeing the plan on one screen at 5am. You can ask Claude to build the page and host it on Cloudflare, and it will walk you through each step. Try this:</p>
+
+<pre><code>Build me a simple private web page for my training, made for my phone.
+Show today's session at the top, then the week ahead, planned against done,
+last night's recovery, my trends in each sport, and my race forecast with
+its fast and slow ends. Read everything from the files in this project.
+Host it on Cloudflare, on [my domain, or a free Cloudflare address], with
+a login so only I can open it. Keep my keys out of the page.
+I am not technical. Give me one step at a time and wait for me to confirm.</code></pre>
+
+<h2>Next, the Dubai Marathon with the same coach</h2>
+
+<p>The Dubai Marathon is on 17 January. The goal is under four hours, which means 5:41 per km for 42.2 km.</p>
+
+<p>The same project is running it. The plan is built, with a 36 km run on 5 January as the longest. The question is the one the bike taught me, whether I can hold a pace I can already run.</p>
+
+<figure>
+<img src="/img/claude-coach-marathon.webp" width="1472" height="732" loading="lazy" alt="The marathon plan from 4 to 17 January, with a 36 km long run on 5 January, the DCS Half Marathon on 10 January and the Dubai Marathon on 17 January" />
+<figcaption>The last two weeks before Dubai, in kilometers. Races are in pink.</figcaption>
+</figure>
+
+<p>After that I’m getting back on the bike, because I still want that sub six.</p>
+`,
 };
 
 export function getBlogContent(slug: string): string {

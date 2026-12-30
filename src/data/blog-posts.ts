@@ -15,6 +15,16 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     {
+        slug: "ironman-marathon-coach-claude",
+        title: "How I Built My Ironman 70.3 and Marathon Coach in Claude, and How to Build Yours",
+        date: "Dec 2026",
+        readTime: "12 min read",
+        summary: "One Claude project coached me through my first Ironman 70.3 in Bahrain and is now training me for the Dubai Marathon. This is how it worked, where I had to check it, and the prompts to build your own.",
+        tags: ["AI", "Claude", "Triathlon", "Fitness"],
+        published: true,
+        image: "/og/ironman-marathon-coach-claude.png",
+    },
+    {
         slug: "building-products-when-anyone-can-build",
         title: "Building Products People Love When Anyone Can Build Them",
         date: "Dec 2026",
