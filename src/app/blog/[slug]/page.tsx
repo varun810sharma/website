@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog-posts";
 import { getBlogContent } from "@/lib/blog-content";
+import CopyPrompts from "@/components/CopyPrompts";
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -54,6 +55,18 @@ function isoDate(display: string): string {
     const match = display.match(/^([A-Za-z]{3})\s+(\d{4})$/);
     if (!match || !months[match[1]]) return display;
     return `${match[2]}-${months[match[1]]}-01`;
+}
+
+// Give every <pre> in an article a copy button. Done on the server so the
+// button is there from the first paint and nothing shifts. CopyPrompts handles
+// the clicks.
+function withCopyButtons(html: string): string {
+    return html
+        .replaceAll(
+            "<pre><code>",
+            '<div class="prompt"><div class="prompt__bar"><button type="button" class="prompt__copy">Copy prompt</button></div><pre><code>'
+        )
+        .replaceAll("</code></pre>", "</code></pre></div>");
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -167,8 +180,9 @@ export default async function BlogPostPage({ params }: Props) {
 
                 <div
                     className="blog-prose"
-                    dangerouslySetInnerHTML={{ __html: htmlContent }}
+                    dangerouslySetInnerHTML={{ __html: withCopyButtons(htmlContent) }}
                 />
+                {htmlContent.includes("<pre><code>") && <CopyPrompts />}
             </div>
 
             {/* Previous / next */}
